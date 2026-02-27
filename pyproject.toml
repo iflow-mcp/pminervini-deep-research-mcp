@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_pminervini-deep-research-mcp"
+version = "0.1.0"
+description = "Deep Research MCP - OpenAI Deep Research Integration for Claude Code"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Paolo Minervini", email = "pminervini@gmail.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "openai>=1.88",
+    "openai-agents>=0.0.19",
+    "mcp[cli]>=1.17.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "toml>=0.10",
+    "pyyaml>=6.0",
+    "instructor>=1.10.0",
+    "asyncio-throttle>=1.0.2",
+    "tenacity>=8.2.0",
+    "structlog>=23.1.0",
+    "colorama>=0.4.6",
+    "aiofiles>=23.2.1",
+    "python-json-logger>=2.0.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.0",
+    "black>=23.7.0",
+    "pylint>=2.17.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.3.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.2.0",
+]
+
+[project.scripts]
+deep-research-mcp = "deep_research_mcp.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/pminervini/deep-research-mcp"
+Repository = "https://github.com/pminervini/deep-research-mcp"
+Documentation = "https://github.com/pminervini/deep-research-mcp#readme"
+Issues = "https://github.com/pminervini/deep-research-mcp/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+deep_research_mcp = ["prompts/*.yaml"]
